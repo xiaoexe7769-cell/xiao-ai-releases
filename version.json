@@ -1,6 +1,6 @@
 {
-  "latest_version": "2.0.11",
-  "min_version": "2.0.11",
-  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.11/XIAO_AI_Setup.exe",
-  "announcement": "XIAO AI v2.0.11 \u2014 login fix, live Using-limit countdown, AI memory + history."
+  "latest_version": "2.0.12",
+  "min_version": "2.0.12",
+  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.12/XIAO_AI_Setup.exe",
+  "announcement": "XIAO AI v2.0.12 \u2014 update check fix, no console blink."
 }
