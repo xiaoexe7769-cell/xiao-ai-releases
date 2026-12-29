@@ -1,323 +1,176 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XIAO AI — আপনার PC-তে আপনার নিজের AI এজেন্ট</title>
-<meta name="description" content="XIAO AI is a premium local AI agent for Windows. Project, file, terminal আর voice — সব chat থেকে। Free plan দিয়ে শুরু করুন।">
+<meta name="google" content="notranslate">
+<title>XIAO AI — Your Personal AI Agent for Windows</title>
+<meta name="description" content="XIAO AI is a premium personal AI agent for Windows. Projects, files, terminal and voice — controlled from one powerful chat. Download free.">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
-  :root{
-    --bg:#070709; --panel:#101014; --panel2:#15151b; --panel3:#1b1b22;
-    --border:#26262f; --border2:#34343f;
-    --text:#f5f5f7; --muted:#9a9aa6; --faint:#6e6e7a;
-    --red:#e8212d; --red2:#ff3b47; --gold:#ffc95c; --green:#2ecc8c; --blue:#2f6fed;
-    --radius:20px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg); color:var(--text);
-    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Bengali","Hind Siliguri",sans-serif;
-    line-height:1.65; overflow-x:hidden;
-  }
-  body::before{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-    background:
-      radial-gradient(900px 520px at 85% -10%, rgba(232,33,45,.22), transparent 60%),
-      radial-gradient(760px 480px at 8% 30%, rgba(232,33,45,.10), transparent 60%),
-      radial-gradient(900px 600px at 50% 115%, rgba(232,33,45,.12), transparent 60%);
-  }
-  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-  a{color:inherit;text-decoration:none}
-
-  /* ---------- nav ---------- */
-  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
-      background:rgba(7,7,9,.78);border-bottom:1px solid var(--border)}
-  .nav-in{display:flex;align-items:center;gap:14px;padding:12px 0}
-  .nav-in img{width:42px;height:42px;object-fit:contain}
-  .brand{font-weight:800;font-size:19px;letter-spacing:.4px}
-  .brand small{display:block;font-size:9.5px;font-weight:600;letter-spacing:4.5px;color:var(--red2)}
-  .nav-links{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:14.5px;color:var(--muted)}
-  .nav-links a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:13px;font-weight:700;
-       padding:13px 26px;font-size:15.5px;border:1px solid transparent;cursor:pointer;
-       transition:transform .15s ease, box-shadow .15s ease, background .15s ease}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-red{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;
-           box-shadow:0 10px 32px rgba(232,33,45,.38)}
-  .btn-red:hover{box-shadow:0 14px 40px rgba(232,33,45,.5)}
-  .btn-ghost{background:var(--panel3);border-color:var(--border2);color:var(--text)}
-  .btn-sm{padding:9px 18px;font-size:14px;border-radius:11px}
-
-  /* ---------- hero ---------- */
-  .hero{text-align:center;padding:84px 0 30px}
-  .hero img.logo{width:196px;max-width:56vw;filter:drop-shadow(0 18px 44px rgba(232,33,45,.35))}
-  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);
-        border:1px solid var(--border2);border-radius:999px;padding:6px 16px;
-        font-size:13px;color:var(--muted);margin-bottom:26px}
-  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);
-             box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  h1{font-size:clamp(42px,7vw,76px);font-weight:900;letter-spacing:.5px;line-height:1.08}
-  h1 .red{color:var(--red2)}
-  .hero .sub{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:720px;margin:22px auto 0}
-  .hero .sub b{color:var(--text)}
-  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-  .cta-note{margin-top:16px;font-size:13.5px;color:var(--faint)}
-
-  /* ---------- app mock ---------- */
-  .mock{max-width:920px;margin:58px auto 0;background:var(--panel);
-        border:1px solid var(--border2);border-radius:24px;overflow:hidden;text-align:left;
-        box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 1px rgba(232,33,45,.06),0 24px 70px rgba(232,33,45,.12)}
-  .mock-bar{display:flex;align-items:center;gap:10px;background:#0c0c10;
-            border-bottom:1px solid var(--border);padding:11px 18px;font-size:13.5px;font-weight:700}
-  .mock-bar img{width:24px;height:24px;object-fit:contain}
-  .mock-bar .usage{margin-left:auto;display:inline-flex;align-items:center;gap:9px;
-    background:var(--panel2);border:1px solid var(--border2);border-radius:999px;
-    padding:5px 14px;font-size:12.5px;font-weight:600}
-  .mock-bar .usage .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
-  .mock-bar .bar{width:52px;height:8px;border-radius:4px;background:#26262f;overflow:hidden}
-  .mock-bar .bar i{display:block;height:100%;width:80%;background:var(--green);border-radius:4px}
-  .mock-body{padding:44px 34px 30px;text-align:center;
-    background:radial-gradient(480px 300px at 50% 38%,rgba(232,33,45,.16),transparent 65%)}
-  .mock-body img{width:128px;filter:drop-shadow(0 12px 30px rgba(232,33,45,.4))}
-  .mock-body h3{font-size:27px;font-weight:800;margin-top:14px}
-  .mock-body p{color:var(--muted);font-size:14.5px;margin-top:6px}
-  .composer{margin:34px auto 0;max-width:760px;background:#18181f;border:1px solid var(--border2);
-    border-radius:30px;padding:20px 22px;display:flex;align-items:center;gap:16px;text-align:left}
-  .composer .plus{font-size:24px;color:#dcdce4;line-height:1}
-  .composer .ph{color:#c4c4ce;font-size:15.5px;flex:1}
-  .composer .mic{width:22px;height:22px;border:2px solid #dcdce4;border-radius:11px;position:relative;flex:none}
-  .composer .voice{width:42px;height:42px;border-radius:50%;background:var(--blue);flex:none;
-    display:flex;align-items:center;justify-content:center;gap:3px}
-  .composer .voice i{width:3px;background:#fff;border-radius:2px}
-  .composer .send{width:42px;height:42px;border-radius:50%;background:var(--red);flex:none;
-    display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;font-weight:800}
-  .mock-meta{display:flex;gap:30px;justify-content:center;color:var(--muted);
-    font-size:13px;padding:14px 0 22px;flex-wrap:wrap}
-
-  /* ---------- sections ---------- */
-  section{padding:84px 0 8px}
-  .sec-tag{text-align:center;color:var(--red2);font-weight:700;letter-spacing:3.5px;font-size:12px}
-  h2{text-align:center;font-size:clamp(30px,4.4vw,44px);font-weight:850;margin-top:10px}
-  .sec-sub{text-align:center;color:var(--muted);max-width:640px;margin:14px auto 0;font-size:16px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:48px}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-        padding:30px 28px;transition:transform .18s ease,border-color .18s ease}
-  .card:hover{transform:translateY(-4px);border-color:rgba(232,33,45,.55)}
-  .card .ic{width:50px;height:50px;border-radius:15px;background:rgba(232,33,45,.13);
-    border:1px solid rgba(232,33,45,.35);display:flex;align-items:center;justify-content:center;
-    font-size:23px;margin-bottom:18px}
-  .card h3{font-size:18.5px;font-weight:750;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:14.5px}
-
-  /* ---------- plans ---------- */
-  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-         gap:20px;max-width:820px;margin:48px auto 0}
-  .plan{background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:36px 32px;position:relative}
-  .plan.paid{border-color:rgba(255,201,92,.65);
-             background:linear-gradient(180deg,rgba(255,201,92,.06),var(--panel) 42%);
-             box-shadow:0 24px 60px rgba(0,0,0,.5)}
-  .plan .tag{position:absolute;top:-14px;right:26px;background:var(--gold);color:#241a02;
-    font-size:11.5px;font-weight:800;letter-spacing:1.2px;padding:5px 14px;border-radius:999px}
-  .plan .name{font-weight:800;letter-spacing:2.5px;font-size:13px;color:#aab4c8}
-  .plan.paid .name{color:var(--gold)}
-  .plan .price{font-size:40px;font-weight:900;margin:12px 0 4px}
-  .plan .price small{font-size:15px;color:var(--muted);font-weight:600}
-  .plan ul{list-style:none;margin:22px 0 28px;display:grid;gap:12px;color:var(--muted);font-size:14.5px}
-  .plan li{display:flex;gap:11px;align-items:flex-start}
-  .plan li::before{content:"";flex:none;width:19px;height:19px;margin-top:2px;border-radius:50%;
-    background:rgba(46,204,140,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232ecc8c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/11px no-repeat}
-  .plan .btn{width:100%;justify-content:center}
-
-  /* ---------- steps ---------- */
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:48px}
-  .step{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
-  .step .n{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;
-    display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:16px;
-    box-shadow:0 8px 22px rgba(232,33,45,.4)}
-  .step h3{font-size:16.5px;margin-bottom:6px}
-  .step p{color:var(--muted);font-size:14px}
-
-  .cta-band{margin:88px 0 0;background:linear-gradient(135deg,rgba(232,33,45,.16),var(--panel) 55%);
-    border:1px solid rgba(232,33,45,.45);border-radius:28px;padding:56px 32px;text-align:center}
-  .cta-band img{width:92px;filter:drop-shadow(0 12px 28px rgba(232,33,45,.45))}
-  .cta-band h2{margin-top:16px}
-  footer{margin-top:84px;border-top:1px solid var(--border);padding:34px 0 44px;
-         color:var(--faint);font-size:13.5px}
-  .foot-in{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-  .foot-in img{width:30px;height:30px;object-fit:contain}
-  .foot-in .right{margin-left:auto}
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media(max-width:640px){
-    .nav-links a:not(.btn){display:none}
-    .mock-body{padding:32px 18px 22px}
-    .composer .ph{font-size:13.5px}
-  }
+:root{--bg:#060607;--panel:rgba(255,255,255,.045);--border:rgba(255,255,255,.10);--text:#f7f7f9;--muted:#a7a7b3;--red:#e8212d;--red2:#ff4757;--gold:#ffc95c;--green:#2ecc8c}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(950px 540px at 85% -10%,rgba(232,33,45,.24),transparent 60%),radial-gradient(760px 480px at 6% 32%,rgba(232,33,45,.10),transparent 60%),radial-gradient(900px 600px at 50% 115%,rgba(232,33,45,.13),transparent 60%)}
+img{-webkit-user-drag:none;pointer-events:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:13px;font-weight:900;font-size:23px;letter-spacing:1.5px}
+.brand img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(232,33,45,.55))}
+.brand span{color:var(--red2)}
+.navlinks{display:flex;gap:28px;align-items:center;font-weight:700;font-size:15px}
+.navlinks a{color:var(--muted);text-decoration:none}.navlinks a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--red),#b30f1a);color:#fff!important;text-decoration:none;font-weight:900;padding:15px 32px;border-radius:999px;font-size:17px;letter-spacing:.3px;box-shadow:0 12px 38px rgba(232,33,45,.42),inset 0 1px 0 rgba(255,255,255,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 46px rgba(232,33,45,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.small{padding:11px 24px;font-size:15px}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--border);box-shadow:none;color:#fff!important}
+.hero{text-align:center;padding:74px 0 56px}
+.hero .logo{width:168px;height:168px;object-fit:contain;filter:drop-shadow(0 0 44px rgba(232,33,45,.5))}
+.pill{display:inline-block;margin:20px 0 6px;padding:7px 18px;border:1px solid rgba(232,33,45,.5);border-radius:999px;background:rgba(232,33,45,.10);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffb3ba}
+h1{font-size:clamp(42px,7vw,76px);font-weight:950;line-height:1.06;letter-spacing:-1px;margin:14px 0}
+h1 .grad{background:linear-gradient(92deg,#fff 20%,var(--red2) 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:720px;margin:0 auto 34px;color:var(--muted);font-size:19px}
+.hero .cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.meta{margin-top:22px;color:var(--muted);font-size:14px;font-weight:600}
+.meta b{color:#fff}
+section{padding:64px 0}
+h2{font-size:clamp(30px,4.5vw,44px);font-weight:950;letter-spacing:-.5px;text-align:center;margin-bottom:12px}
+h2 span{color:var(--red2)}
+.lead{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 42px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:30px;backdrop-filter:blur(14px);transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(232,33,45,.45);box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(232,33,45,.15)}
+.icon{width:66px;height:66px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;background:linear-gradient(145deg,rgba(232,33,45,.28),rgba(232,33,45,.06));border:1px solid rgba(232,33,45,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 26px rgba(232,33,45,.25)}
+.icon svg{width:36px;height:36px}
+.card h3{font-size:21px;font-weight:900;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;max-width:860px;margin:0 auto}
+.plan{background:var(--panel);border:1px solid var(--border);border-radius:26px;padding:38px 34px;backdrop-filter:blur(14px);position:relative}
+.plan.hot{border-color:rgba(255,201,92,.55);background:linear-gradient(160deg,rgba(255,201,92,.10),rgba(232,33,45,.07));box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.tag{position:absolute;top:-14px;right:26px;background:linear-gradient(135deg,var(--gold),#f39c2c);color:#1a1000;font-weight:950;font-size:12px;letter-spacing:1.5px;padding:6px 16px;border-radius:999px;text-transform:uppercase}
+.plan h3{font-size:26px;font-weight:950;letter-spacing:.5px}
+.plan .price{font-size:44px;font-weight:950;margin:12px 0 4px}
+.plan .price small{font-size:16px;color:var(--muted);font-weight:700}
+.plan ul{list-style:none;margin:22px 0 30px}
+.plan li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#e8e8ee;font-weight:600;display:flex;gap:11px;align-items:flex-start}
+.plan li::before{content:"✓";color:var(--green);font-weight:950}
+.plan .btn{width:100%;justify-content:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.step{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:30px;backdrop-filter:blur(14px)}
+.step .num{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--red),#8f0a13);display:flex;align-items:center;justify-content:center;font-weight:950;font-size:20px;margin-bottom:18px;box-shadow:0 10px 26px rgba(232,33,45,.4)}
+.step h3{font-weight:900;font-size:19px;margin-bottom:7px}
+.step p{color:var(--muted);font-size:15px}
+.final{text-align:center;background:linear-gradient(160deg,rgba(232,33,45,.16),rgba(255,255,255,.03));border:1px solid rgba(232,33,45,.35);border-radius:30px;padding:60px 30px}
+footer{border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:14px;font-weight:600}
+footer b{color:#fff;letter-spacing:1px}
+@media(max-width:640px){.navlinks a:not(.btn){display:none}.hero{padding-top:44px}}
 </style>
 </head>
 <body>
-
+<div class="wrap">
 <nav>
-  <div class="wrap nav-in">
-    <img src="logo.png" alt="XIAO AI logo">
-    <div class="brand">XIAO AI<small>PERSONAL</small></div>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#plans">Plans</a>
-      <a href="#start">কীভাবে শুরু করবেন</a>
-      <a class="btn btn-red btn-sm" href="https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.0/XIAO_AI_Setup.exe">Download</a>
-    </div>
+  <div class="brand"><img src="logo.png" alt="XIAO AI logo">XIAO <span>AI</span></div>
+  <div class="navlinks">
+    <a href="#features">Features</a><a href="#plans">Plans</a><a href="#how">How to Use</a>
+    <a class="btn small" href="https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.0/XIAO_AI_Setup.exe">Download</a>
   </div>
 </nav>
 
-<header class="hero wrap">
-  <div class="pill"><span class="dot"></span> v2.0.0 এখন live · Windows PC-র জন্য</div>
-  <br>
+<header class="hero">
   <img class="logo" src="logo.png" alt="XIAO AI">
-  <h1>XIAO <span class="red">AI</span></h1>
-  <p class="sub">আপনার PC-তে আপনার নিজের <b>AI এজেন্ট</b>। Project পড়বে, file বদলাবে,
-     terminal চালাবে, voice-এ কথা বলবে — <b>সব এক chat থেকে</b>, বাংলা বা English-এ।</p>
-  <div class="cta-row">
-    <a class="btn btn-red" href="https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.0/XIAO_AI_Setup.exe">
-      ⬇&nbsp; Download for Windows</a>
-    <a class="btn btn-ghost" href="#plans">Free / Paid plans দেখুন</a>
+  <div><span class="pill">Running Version · Windows 64-bit</span></div>
+  <h1>Your PC. Your Projects.<br><span class="grad">One Powerful AI Agent.</span></h1>
+  <p>XIAO AI reads your project, writes and fixes code, controls your terminal and answers by voice — all from one premium chat, running safely on your own computer.</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.0/XIAO_AI_Setup.exe">⬇ Download Free</a>
+    <a class="btn ghost" href="#plans">View Plans</a>
   </div>
-  <p class="cta-note">Free plan দিয়ে শুরু করুন — প্রতিদিন 30 messages, কোনো card লাগবে না।</p>
-
-  <div class="mock reveal">
-    <div class="mock-bar">
-      <img src="logo.png" alt=""> XIAO AI
-      <span class="usage"><span class="dot"></span> Free · আজ বাকি 24/30
-        <span class="bar"><i></i></span></span>
-    </div>
-    <div class="mock-body">
-      <img src="logo.png" alt="XIAO AI">
-      <h3>Hi, can XIAO AI help?</h3>
-      <p>বাংলা বা English — যেভাবে বলবেন, সেভাবেই উত্তর।</p>
-      <div class="composer">
-        <span class="plus">+</span>
-        <span class="ph">এখানে লিখুন বা বলুন...</span>
-        <span class="mic"></span>
-        <span class="voice"><i style="height:8px"></i><i style="height:15px"></i><i style="height:20px"></i><i style="height:15px"></i><i style="height:8px"></i></span>
-        <span class="send">↑</span>
-      </div>
-      <div class="mock-meta">
-        <span>Model selector ▾</span><span>Voice: Female / Male ▾</span><span>Safe Auto ▾</span>
-      </div>
-    </div>
-  </div>
+  <div class="meta"><b>Free Plan</b> included · No credit card · Windows 10 / 11 · One-click installer</div>
 </header>
 
-<section id="features" class="wrap">
-  <div class="sec-tag">FEATURES</div>
-  <h2>শুধু chat না — <span style="color:var(--red2)">কাজের এজেন্ট</span></h2>
-  <p class="sec-sub">Double-click EXE, নিজের PC-তেই চলবে। PC বন্ধ মানে app-ও বন্ধ —
-     আবার চালু করলেই আগের project আর chat ফিরে আসবে।</p>
+<section id="features">
+  <h2>Built Like a <span>Real Agent</span></h2>
+  <p class="lead">Not a simple chatbot. XIAO AI works inside your folders, shows every change, and asks before anything risky.</p>
   <div class="grid">
-    <div class="card reveal"><div class="ic">📁</div>
-      <h3>Project folder নিয়ে কাজ</h3>
-      <p>Folder select করুন, XIAO AI পুরো project পড়ে chat-এর নির্দেশে file তৈরি ও modify করবে।
-         কোন file-এ কী বদলালো, +added / −deleted line সহ diff দেখতে পাবেন।</p></div>
-    <div class="card reveal"><div class="ic">⌨️</div>
-      <h3>Terminal ও PC control</h3>
-      <p>Chat থেকে command চালানো, অন্য drive থেকে file copy/move — গুরুত্বপূর্ণ কাজের আগে
-         আপনার approval নেবে, Safe Auto mode-এ নিরাপদে।</p></div>
-    <div class="card reveal"><div class="ic">🎙️</div>
-      <h3>Voice Mode</h3>
-      <p>বলুন, শুনবে; উত্তরও voice-এ দেবে। Male / Female voice যেকোনো সময় বদলানো যায়,
-         floating orb দিয়ে app-এর বাইরে থেকেও নির্দেশ দেওয়া যায়।</p></div>
-    <div class="card reveal"><div class="ic">🇧🇩</div>
-      <h3>বাংলা + English</h3>
-      <p>বাংলায় লিখলে বাংলায়, Banglish-এ লিখলে সেভাবেই উত্তর। ভাষা বদলাতে বললেই
-         সঙ্গে সঙ্গে বদলে যাবে — chat আর voice দুটোতেই।</p></div>
-    <div class="card reveal"><div class="ic">🧠</div>
-      <h3>Model selector</h3>
-      <p>Chat box-এর নিচ থেকেই model বেছে নিন। হালকা কথায় fast model-এ ঝটপট উত্তর,
-         বড় কাজে শক্তিশালী model — পছন্দ আপনার।</p></div>
-    <div class="card reveal"><div class="ic">🔄</div>
-      <h3>সবসময় latest version</h3>
-      <p>নতুন version এলে app নিজেই update screen দেখাবে — এক click-এ update,
-         পুরোনো version-এর ঝামেলা নেই। Account একটা PC-তে locked, তাই নিরাপদ।</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="g1" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#ffd166"/><stop offset="1" stop-color="#f4842c"/></linearGradient></defs><path d="M4 12a4 4 0 0 1 4-4h9l5 6h18a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V12Z" fill="url(#g1)"/><path d="M4 20h40l-3.2 16.4A4 4 0 0 1 36.9 40H10.6a4 4 0 0 1-3.9-3.1L4 20Z" fill="#ffcf87" opacity=".92"/><path d="M12 27h16M12 32h10" stroke="#8a4b00" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <h3>Project Files</h3><p>Select any project folder. XIAO AI reads, searches, creates and edits files with a live diff view — green additions, red deletions, one-click undo.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="g2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#3b4252"/><stop offset="1" stop-color="#11141c"/></linearGradient></defs><rect x="4" y="7" width="40" height="34" rx="6" fill="url(#g2)" stroke="#5b6478" stroke-width="1.6"/><path d="M11 17l8 7-8 7" stroke="#2ecc8c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 32h13" stroke="#ff4757" stroke-width="3.4" stroke-linecap="round"/><circle cx="11" cy="12" r="1.8" fill="#ff5f57"/><circle cx="17" cy="12" r="1.8" fill="#febc2e"/><circle cx="23" cy="12" r="1.8" fill="#28c840"/></svg></div>
+      <h3>Terminal &amp; PC Control</h3><p>Run builds, install packages, open apps and fix errors automatically. Dangerous actions always ask for your approval first.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="48"><stop stop-color="#ff6b7a"/><stop offset="1" stop-color="#c40f1d"/></linearGradient></defs><rect x="18" y="4" width="12" height="24" rx="6" fill="url(#g3)"/><path d="M11 21a13 13 0 0 0 26 0" stroke="#ffb3ba" stroke-width="3.4" stroke-linecap="round"/><path d="M24 34v7M16 43h16" stroke="#ffb3ba" stroke-width="3.4" stroke-linecap="round"/><path d="M21 11h6M21 16h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></svg></div>
+      <h3>Voice Mode</h3><p>Talk naturally and hear smooth replies. Switch language mid-conversation — English, Bengali, Hindi and more. Male and female voices included.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="g4" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="5" y="7" width="38" height="27" rx="5" fill="url(#g4)"/><rect x="5" y="7" width="38" height="8" rx="4" fill="#0b2447" opacity=".55"/><circle cx="10.5" cy="11" r="1.7" fill="#fff"/><circle cx="16" cy="11" r="1.7" fill="#fff" opacity=".75"/><path d="M12 23l6 5-6 5M22 33h11" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 41h14l2 4H15l2-4Z" fill="#93c5fd"/></svg></div>
+      <h3>Website Builder</h3><p>Describe a page and watch it appear — premium landing pages, login screens, dashboards. Edit existing HTML just by asking.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="g5" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><path d="M24 4l16 6v12c0 10-6.8 17.6-16 22C14.8 39.6 8 32 8 22V10l16-6Z" fill="url(#g5)"/><path d="M17 24l5 5 9-11" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Safe by Design</h3><p>Your files stay on your PC. Snapshots before every edit, approval cards for risky steps, and full undo whenever you want.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="g6" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M27 3L9 28h11l-3 17 20-27H25l2-15Z" fill="url(#g6)" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+      <h3>Fast &amp; Always Updated</h3><p>Streaming replies, a fast voice model and automatic updates — when a new version drops, the app upgrades itself.</p></div>
   </div>
 </section>
 
-<section id="plans" class="wrap">
-  <div class="sec-tag">PLANS</div>
-  <h2>Free দিয়ে শুরু, <span style="color:var(--gold)">Paid-এ বেশি</span></h2>
-  <p class="sec-sub">Google দিয়ে sign in করলেই Free plan চালু। বেশি লাগলে Paid —
-     দাম ও activation-এর জন্য owner-এর সাথে যোগাযোগ করুন।</p>
+<section id="plans">
+  <h2>Simple, Powerful <span>Plans</span></h2>
+  <p class="lead">Start free with long sessions. Go limitless with a license key whenever you are ready.</p>
   <div class="plans">
-    <div class="plan reveal">
-      <div class="name">FREE</div>
-      <div class="price">৳0 <small>/ সবসময়</small></div>
+    <div class="plan">
+      <h3>FREE PLAN</h3>
+      <div class="price">$0 <small>/ forever</small></div>
       <ul>
-        <li>প্রতিদিন 30 messages</li>
-        <li>Voice Mode + floating orb</li>
-        <li>Project, file ও terminal কাজ</li>
-        <li>বাংলা + English উত্তর</li>
+        <li><b>6 hours</b>&nbsp;of continuous use per session</li>
+        <li>Then a <b>2-hour refresh</b>, then 6 hours again — repeating</li>
+        <li>Full project, file and terminal agent</li>
+        <li>Voice Mode with male &amp; female voices</li>
+        <li>Fast Flash models</li>
+        <li>Automatic updates</li>
       </ul>
-      <a class="btn btn-ghost" href="https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.0/XIAO_AI_Setup.exe">Free download করুন</a>
+      <a class="btn ghost" href="https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.0/XIAO_AI_Setup.exe">Download Free</a>
     </div>
-    <div class="plan paid reveal">
-      <div class="tag">POPULAR</div>
-      <div class="name">PAID</div>
-      <div class="price">Premium <small>/ license key</small></div>
+    <div class="plan hot">
+      <span class="tag">Limitless</span>
+      <h3>PAID PLAN</h3>
+      <div class="price">License <small>/ key access</small></div>
       <ul>
-        <li>অনেক বেশি daily limit</li>
-        <li>Priority ও শক্তিশালী models</li>
-        <li>Free plan-এর সব feature</li>
-        <li>License key দিয়ে সহজ activation</li>
+        <li><b>Limitless</b> — no session limit, no refresh wait</li>
+        <li>Valid for the exact days on your license key</li>
+        <li>Every model unlocked, including Pro</li>
+        <li>Unlimited voice conversations</li>
+        <li>Priority speed for long project tasks</li>
+        <li>Automatic updates, always first</li>
       </ul>
-      <a class="btn btn-red" href="https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.0/XIAO_AI_Setup.exe">Download করে activate করুন</a>
+      <a class="btn" href="https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.0/XIAO_AI_Setup.exe">Download &amp; Activate</a>
     </div>
   </div>
 </section>
 
-<section id="start" class="wrap">
-  <div class="sec-tag">GET STARTED</div>
-  <h2>তিন step-এ শুরু</h2>
+<section id="how">
+  <h2>How to <span>Use</span></h2>
+  <p class="lead">From download to your first finished task in under two minutes.</p>
   <div class="steps">
-    <div class="step reveal"><div class="n">1</div>
-      <h3>Download করুন</h3>
-      <p>Latest release থেকে XIAO AI download করে EXE-তে double-click করুন। Install-এর ঝামেলা নেই।</p></div>
-    <div class="step reveal"><div class="n">2</div>
-      <h3>Sign in করুন</h3>
-      <p>“Continue with Google” চাপুন, browser-এর code-টা app-এ paste করুন।
-         Paid হলে email + license key দিয়েও activate করা যাবে।</p></div>
-    <div class="step reveal"><div class="n">3</div>
-      <h3>কাজ শুরু করুন</h3>
-      <p>Project folder add করুন অথবা সরাসরি chat/voice-এ বলুন কী করতে হবে। বাকিটা XIAO AI-এর কাজ।</p></div>
-  </div>
-
-  <div class="cta-band reveal">
-    <img src="logo.png" alt="XIAO AI">
-    <h2>আজই XIAO AI চালু করুন</h2>
-    <p class="sec-sub">নতুন update এসেছে — v2.0.0। Free plan-এ প্রতিদিন 30 messages দিয়ে শুরু করুন।</p>
-    <div class="cta-row">
-      <a class="btn btn-red" href="https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.0/XIAO_AI_Setup.exe">
-        ⬇&nbsp; Download XIAO AI v2.0.0</a>
-    </div>
-    <p class="cta-note">Windows PC · একটা account = একটা PC (HWID locked)</p>
+    <div class="step"><div class="num">1</div><h3>Download</h3><p>Click Download and save <b>XIAO_AI_Setup.exe</b> — the 64-bit Windows installer.</p></div>
+    <div class="step"><div class="num">2</div><h3>Install</h3><p>Run the setup. XIAO AI installs in seconds and adds Desktop and Start Menu shortcuts.</p></div>
+    <div class="step"><div class="num">3</div><h3>Sign In</h3><p>Open XIAO AI and sign in with Google, or paste your license key for limitless access.</p></div>
+    <div class="step"><div class="num">4</div><h3>Start Building</h3><p>Add a project folder, then type or speak your instruction. Watch the agent plan, edit and verify live.</p></div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap foot-in">
-    <img src="logo.png" alt="">
-    <span><b style="color:var(--text)">XIAO AI</b> · PERSONAL — by XIAO OFFICIAL</span>
-    <span class="right">© <span id="year"></span> XIAO OFFICIAL · সব অধিকার সংরক্ষিত</span>
+<section>
+  <div class="final">
+    <h2>Ready to Command <span>Your PC?</span></h2>
+    <p class="lead">Download XIAO AI free and feel the difference of a real personal agent.</p>
+    <a class="btn" href="https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.0/XIAO_AI_Setup.exe">⬇ Download XIAO AI</a>
+    <div class="meta">Windows 10 / 11 · 64-bit · Free Plan included</div>
   </div>
-</footer>
+</section>
 
+<footer><b>XIAO AI</b> — Personal AI Agent for Windows<br>© 2026 XIAO OFFICIAL. All rights reserved.</footer>
+</div>
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+document.addEventListener('contextmenu',function(e){e.preventDefault();});
+document.addEventListener('selectstart',function(e){e.preventDefault();});
+document.addEventListener('dragstart',function(e){e.preventDefault();});
+document.addEventListener('keydown',function(e){
+  if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['I','J','C'].includes(e.key.toUpperCase()))||((e.ctrlKey||e.metaKey)&&e.key.toUpperCase()==='U'))e.preventDefault();
+});
 </script>
 </body>
 </html>
