@@ -1,6 +1,6 @@
 {
-  "latest_version": "2.0.8",
-  "min_version": "2.0.8",
-  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.8/XIAO_AI_Setup.exe",
-  "announcement": "XIAO AI v2.0.8 \u2014 premium UI polish, crisp icon, black title bar."
+  "latest_version": "2.0.10",
+  "min_version": "2.0.10",
+  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.10/XIAO_AI_Setup.exe",
+  "announcement": "XIAO AI v2.0.10 \u2014 live Using-limit countdown, 2h break reset, AI memory + history, mobile agent + code workspace."
 }
