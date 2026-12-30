@@ -1,6 +1,6 @@
 {
-  "latest_version": "2.0.24",
-  "min_version": "2.0.24",
-  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.24/XIAO_AI_Setup.exe",
-  "announcement": "XIAO AI v2.0.24 - New Version Is Ready. Files now created in your project folder with change cards; empty replies auto-retry; real models only; voice reply fixed."
+  "latest_version": "2.0.25",
+  "min_version": "2.0.25",
+  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.25/XIAO_AI_Setup.exe",
+  "announcement": "XIAO AI v2.0.25 - New Version Is Ready. Reliable file creation in project folder, working models only, login first, instant update, installer foreground."
 }
