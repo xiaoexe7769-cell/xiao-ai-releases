@@ -1,6 +1,6 @@
 {
-  "latest_version": "2.0.32",
-  "min_version": "2.0.32",
-  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.32/XIAO_AI_Setup.exe",
-  "announcement": "XIAO AI v2.0.32 - New Version Is Ready. Voice Mode fixed: spoken greeting, mic check, auto-restart, language fallback. Bangla A-Z explanation below file cards."
+  "latest_version": "2.0.34",
+  "min_version": "2.0.34",
+  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.34/XIAO_AI_Setup.exe",
+  "announcement": "XIAO AI v2.0.34 - New Version Is Ready. Composer fixed: long text now keeps a normal rounded rectangle shape (no oval/circle), text box grows smoothly and scrolls inside, buttons stay at the bottom. New message buttons under every bubble: Copy message, Edit and Bring-back (undo) for your messages, and Copy picture for uploaded pictures."
 }
