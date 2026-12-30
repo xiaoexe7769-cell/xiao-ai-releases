@@ -1,6 +1,6 @@
 {
-  "latest_version": "2.0.45",
-  "min_version": "2.0.45",
-  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.45/XIAO_AI_Setup.exe",
-  "announcement": "XIAO AI v2.0.45 - Barge-in fixed: talk over the AI and it stops instantly, listens, answers in context. Tap Update Now."
+  "latest_version": "2.0.46",
+  "min_version": "2.0.46",
+  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.46/XIAO_AI_Setup.exe",
+  "announcement": "XIAO AI v2.0.46 - Coding agent upgrade: plan, relevant-file scan, multi-file edit, build/test + debug-fix loop. Update Now."
 }
