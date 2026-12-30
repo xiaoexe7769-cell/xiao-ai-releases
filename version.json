@@ -1,6 +1,6 @@
 {
-  "latest_version": "2.0.21",
-  "min_version": "2.0.21",
-  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.21/XIAO_AI_Setup.exe",
-  "announcement": "XIAO AI v2.0.21 - New Version Is Ready. Fix: composer locked bottom, admin banner removed, no Using-limit pill, all models, login fixes."
+  "latest_version": "2.0.22",
+  "min_version": "2.0.22",
+  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.22/XIAO_AI_Setup.exe",
+  "announcement": "XIAO AI v2.0.22 - New Version Is Ready. All models, Auto reset + Auto jailbreak working, faster voice/chat, clean Settings."
 }
