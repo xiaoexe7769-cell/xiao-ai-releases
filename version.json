@@ -1,6 +1,6 @@
 {
-  "latest_version": "2.0.35",
-  "min_version": "2.0.35",
-  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.35/XIAO_AI_Setup.exe",
-  "announcement": "XIAO AI v2.0.35 - New Version Is Ready. Model gating: Free plan gets Gemini Thinking Lite only (Free 100% badge counting down over 2 hours, then a 2-hour reset timer, then 100% again); every other Gemini model shows a Paid badge, dimmed and locked. Connect a Paid license and all models unlock with Unlimited badge. Free limit is now 2 hours use + 2 hours refresh repeating. Settings shows Subscription 30 Day - 30 Day counting down, Email + Password with Save (old email/password stop working), Back button on top and Restart as Administrator at the bottom. If a license is deleted or expires, the app returns to Free automatically and clears the saved key. Faster on every PC: RAM/CPU performance scaling (4GB light and smooth, 8/16GB more parallel workers and cache), instant Bengali voice replies and Gemini prewarm. Create-account verification email fixed with Firebase verification link fallback (check inbox/spam)."
+  "latest_version": "2.0.36",
+  "min_version": "2.0.36",
+  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.36/XIAO_AI_Setup.exe",
+  "announcement": "XIAO AI v2.0.36 - Update button always visible. Free: Gemini 3.5 Flash Thinking, Limit 100%. Tap Update Now."
 }
