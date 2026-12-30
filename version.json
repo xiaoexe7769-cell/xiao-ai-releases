@@ -1,6 +1,6 @@
 {
-  "latest_version": "2.0.27",
-  "min_version": "2.0.27",
-  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.27/XIAO_AI_Setup.exe",
-  "announcement": "XIAO AI v2.0.27 - New Version Is Ready. Working Gemini models only, one-line controls, Auto reset + Auto jailbreak fixed."
+  "latest_version": "2.0.28",
+  "min_version": "2.0.28",
+  "download_url": "https://github.com/xiaoexe7769-cell/xiao-ai-releases/releases/download/v2.0.28/XIAO_AI_Setup.exe",
+  "announcement": "XIAO AI v2.0.28 - New Version Is Ready. Clean composer, Voice Hi instant reply, per-project chat history."
 }
